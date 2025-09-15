@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-color: #4f46e5;
+  --secondary-color: #7c3aed;
+  --neon-accent: #a78bfa;
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+
+.dark {
+  --bg-color: #0d0d1a;
+  --text-color: white;
+  --glass-bg: rgba(25, 25, 30, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --header-bg: linear-gradient(rgba(13, 13, 26, 0.7), rgba(13, 13, 26, 0.7));
+  --footer-border: rgba(255, 255, 255, 0.1);
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --input-placeholder: #9ca3af;
+  --about-text: #d1d5db;
+  --gradient-from: #111118;
+  --gradient-via: #111118;
+  --gradient-to: #1e1b4b;
+  --project-text: #9ca3af;
+  --modal-bg: rgba(13, 13, 26, 0.7);
+  --modal-content-bg: #19191e;
+  --modal-text: #e5e7eb;
+  --modal-heading: #ffffff;
+}
+
+html:not(.dark) {
+  --bg-color: #f3f4f6;
+  --text-color: #111827;
+  --glass-bg: rgba(255, 255, 255, 0.5);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --header-bg: linear-gradient(rgba(243, 244, 246, 0.7), rgba(243, 244, 246, 0.7));
+  --footer-border: rgba(0, 0, 0, 0.1);
+  --input-bg: rgba(0, 0, 0, 0.05);
+  --input-placeholder: #6b7280;
+  --about-text: #4b5563;
+  --gradient-from: #e5e7eb;
+  --gradient-via: #e5e7eb;
+  --gradient-to: #d1d5db;
+  --project-text: #6b7280;
+  --modal-bg: rgba(243, 244, 246, 0.7);
+  --modal-content-bg: #ffffff;
+  --modal-text: #4b5563;
+  --modal-heading: #111827;
+}
+
+.glassmorphism {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+}
+
+.parallax-bg {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.parallax-content > * {
+  transform: translateY(calc(var(--scroll-y, 0) * -0.15px));
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 15px 0 var(--neon-accent);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--glass-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neon-accent);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}
+
+/* Form styling */
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--neon-accent);
+}
+
+/* Smooth transitions for all elements */
+* {
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Animation delays for staggered effects */
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+/* Background and text color transitions */
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
